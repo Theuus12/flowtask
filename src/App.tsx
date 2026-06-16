@@ -77,18 +77,18 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 flex">
+    <div className="min-h-screen bg-slate-100 flex flex-col lg:flex-row">
       <Sidebar
         activePage={activePage}
         setActivePage={setActivePage}
       />
 
-      <main className="flex-1 p-10">
+      <main className="flex-1 p-4 sm:p-6 lg:p-10">
         <Header search={search} setSearch={setSearch} />
 
         {activePage === "Dashboard" && (
           <>
-            <div className="flex justify-end mb-6">
+            <div className="w-full sm:w-auto bg-blue-600 text-white px-5 py-3 rounded-xl hover:bg-blue-700">
               <button
                 onClick={() => {
                   setEditingTask(null)

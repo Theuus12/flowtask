@@ -52,8 +52,8 @@ export default function DashboardCards({ tasks }: DashboardCardsProps) {
   ]
 
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-[1fr_280px] gap-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+    <div className="grid grid-cols-1 2xl:grid-cols-[1fr_320px] gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-4 gap-4">
         {cards.map((card) => {
           const Icon = card.icon
 
@@ -63,7 +63,9 @@ export default function DashboardCards({ tasks }: DashboardCardsProps) {
               className="bg-white rounded-2xl p-5 border border-slate-200 hover:border-slate-300 transition-all"
             >
               <div className="flex items-center justify-between">
-                <div className={`w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center ${card.color}`}>
+                <div
+                  className={`w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center ${card.color}`}
+                >
                   <Icon size={20} />
                 </div>
 
@@ -72,7 +74,7 @@ export default function DashboardCards({ tasks }: DashboardCardsProps) {
                 </span>
               </div>
 
-              <h3 className="text-3xl font-bold mt-5 text-slate-900">
+              <h3 className="text-2xl sm:text-3xl font-bold mt-5 text-slate-900">
                 {card.value}
               </h3>
 
@@ -99,7 +101,7 @@ export default function DashboardCards({ tasks }: DashboardCardsProps) {
           </span>
         </div>
 
-        <h3 className="text-3xl font-bold mt-5">
+        <h3 className="text-2xl sm:text-3xl font-bold mt-5">
           {produtividade}%
         </h3>
 

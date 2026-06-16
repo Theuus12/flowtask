@@ -48,11 +48,12 @@ export default function TaskList({
 
   return (
     <section className="mt-8 bg-white rounded-2xl border border-slate-200 overflow-hidden">
-      <div className="px-6 py-5 border-b border-slate-200 flex items-center justify-between">
+      <div className="px-4 sm:px-6 py-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
           <h3 className="text-lg font-semibold text-slate-900">
             Minhas tarefas
           </h3>
+
           <p className="text-sm text-slate-500">
             Acompanhe o progresso das suas atividades
           </p>
@@ -64,7 +65,7 @@ export default function TaskList({
       </div>
 
       {tasks.length === 0 ? (
-        <div className="text-center py-16">
+        <div className="text-center py-16 px-4">
           <h3 className="text-lg font-semibold text-slate-700">
             Nenhuma tarefa encontrada
           </h3>
@@ -75,7 +76,7 @@ export default function TaskList({
         </div>
       ) : (
         <div>
-          <div className="grid grid-cols-[1fr_140px_160px_120px] px-6 py-3 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase">
+          <div className="hidden lg:grid grid-cols-[1fr_140px_160px_120px] px-6 py-3 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase">
             <span>Tarefa</span>
             <span>Prioridade</span>
             <span>Status</span>
@@ -85,7 +86,7 @@ export default function TaskList({
           {tasks.map((task) => (
             <div
               key={task.id}
-              className="grid grid-cols-[1fr_140px_160px_120px] items-center px-6 py-4 border-b border-slate-100 hover:bg-slate-50 transition-all"
+              className="lg:grid lg:grid-cols-[1fr_140px_160px_120px] lg:items-center px-4 sm:px-6 py-5 border-b border-slate-100 hover:bg-slate-50 transition-all"
             >
               <div>
                 <h4 className="font-medium text-slate-900">
@@ -97,23 +98,27 @@ export default function TaskList({
                 </p>
               </div>
 
-              <span
-                className={`w-fit text-xs px-3 py-1 rounded-full border ${getPriorityColor(
-                  task.priority
-                )}`}
-              >
-                {task.priority}
-              </span>
+              <div className="flex flex-wrap items-center gap-2 mt-4 lg:mt-0 lg:block">
+                <span
+                  className={`w-fit text-xs px-3 py-1 rounded-full border ${getPriorityColor(
+                    task.priority
+                  )}`}
+                >
+                  {task.priority}
+                </span>
+              </div>
 
-              <span
-                className={`w-fit text-xs px-3 py-1 rounded-full border ${getStatusColor(
-                  task.status
-                )}`}
-              >
-                {task.status}
-              </span>
+              <div className="flex flex-wrap items-center gap-2 mt-2 lg:mt-0 lg:block">
+                <span
+                  className={`w-fit text-xs px-3 py-1 rounded-full border ${getStatusColor(
+                    task.status
+                  )}`}
+                >
+                  {task.status}
+                </span>
+              </div>
 
-              <div className="flex justify-end gap-2">
+              <div className="flex justify-start lg:justify-end gap-2 mt-4 lg:mt-0">
                 {task.status !== "Concluído" && (
                   <button
                     onClick={() => onStatusChange(task.id)}
